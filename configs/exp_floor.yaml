@@ -1,0 +1,49 @@
+# 탐색 확률 하한 실험 (12/15 지도교수 미팅: "최소 50%는 상위 후보에서 무작위로")
+# p_node = p_min + (p_max - p_min)(1 - m), p_min = 0.5 고정. p_min = 0 이면 기존 Adaptive 식과 같다.
+# p_max 는 {0.6, 0.7, 0.8} 중 검증으로 골라 다른 확률적 모델과 같은 27개 조합 예산을 쓴다.
+# 분석 계획: 내부 분석 계획 문서 "탐색 확률 하한 0.5".
+experiment:
+  name: exp_floor
+  db: results/exp_floor.sqlite
+
+datasets: [secom, wine_quality, steel, seismic_bumps, hydraulic,
+           breast_cancer, ionosphere, sonar, qsar_biodeg, diabetic_retinopathy]
+
+models:
+  - name: cart
+    class: aspt.spt:CART
+    params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2}
+    param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10]}
+  # 전체 후보에서 무작위, 확률 0.5 이상
+  - name: adaptive_floor05
+    class: aspt.spt:AdaptiveSPT
+    params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2, p_min: 0.5, p_max: 0.7, epsilon: 1.0e-6}
+    param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10], p_max: [0.6, 0.7, 0.8]}
+  # 상위 후보(최고 이득의 0.8배 이상)에서만 무작위, 확률 0.5 이상
+  - name: aspt_floor05
+    class: aspt.spt:ASPT
+    params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2, p_min: 0.5, p_max: 0.7, alpha: 0.8, epsilon: 1.0e-6}
+    param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10], p_max: [0.6, 0.7, 0.8]}
+
+validation:
+  strategy: stratified
+  folds: 5
+  seeds: [42, 123, 2026]
+  inner_val_size: 0.2
+  selection_metric: macro_f1
+  overrides:
+    secom: {strategy: forward}
+
+preprocessing:
+  impute: median
+  max_missing_rate: 0.5
+  drop_constant: true
+  add_indicator: false
+
+imbalance: [null]
+robustness: []
+
+monitoring:
+  peak_memory: true
+  node_logs: true
+  train_metrics: true

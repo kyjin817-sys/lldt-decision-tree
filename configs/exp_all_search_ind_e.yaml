@@ -1,0 +1,82 @@
+# 모든 모델 순위용 탐색 조건(깊이 {3,5,8} × 최소 잎 {2,5,10}, 확률·정규화 계수는 기존 최종 비교와 같은 범위). 독립 26종, 묶음 e.
+# 분할·전처리는 exp_independent 와 같음. 사전 계획 밖의 탐색적 비교.
+experiment:
+  name: exp_all_search_ind_e
+  db: results/exp_all_search_ind_e.sqlite
+datasets:
+- oml_11
+- oml_14
+- oml_28
+- oml_32
+- oml_37
+- oml_44
+- oml_54
+- oml_182
+- oml_458
+- oml_1049
+- oml_1050
+- oml_1053
+- oml_1063
+- oml_1067
+- oml_1068
+- oml_1462
+- oml_1464
+- oml_1475
+- oml_1487
+- oml_1489
+- oml_1497
+- oml_4538
+- oml_40499
+- oml_40983
+- oml_40984
+- oml_40994
+models:
+- name: rbc_la_reg
+  class: aspt.rbc_la:RBCLATunable
+  params:
+    max_depth: 5
+    min_samples_leaf: 2
+    min_samples_split: 2
+    candidate_score: rbc
+    leaf_lambda: 0.001
+  param_grid:
+    max_depth: &id001
+    - 3
+    - 5
+    - 8
+    min_samples_leaf: &id002
+    - 2
+    - 5
+    - 10
+- name: gini_la_reg
+  class: aspt.rbc_la:RBCLATunable
+  params:
+    max_depth: 5
+    min_samples_leaf: 2
+    min_samples_split: 2
+    candidate_score: gini
+    leaf_lambda: 0.001
+  param_grid:
+    max_depth: *id001
+    min_samples_leaf: *id002
+validation:
+  strategy: group_auto
+  folds: 5
+  seeds:
+  - 42
+  - 123
+  - 2026
+  inner_val_size: 0.2
+  selection_metric: macro_f1
+preprocessing:
+  impute: median
+  max_missing_rate: 0.5
+  drop_constant: true
+  add_indicator: false
+imbalance:
+- null
+robustness: []
+monitoring:
+  peak_memory: false
+  node_logs: false
+  train_metrics: true

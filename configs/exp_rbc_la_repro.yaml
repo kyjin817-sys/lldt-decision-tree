@@ -1,0 +1,72 @@
+# 이식 확인: 팀원 평가 7종 결과(06_RBC_Lookahead_Report)와 같은 값이 나오는지 본다. 모델은 독립 평가와 같다.
+experiment:
+  name: exp_rbc_la_repro
+  db: results/exp_rbc_la_repro.sqlite
+datasets:
+- steel
+- seismic_bumps
+- hydraulic
+- ionosphere
+- sonar
+- qsar_biodeg
+- diabetic_retinopathy
+models:
+- name: cart
+  class: aspt.spt:CART
+  params:
+    max_depth: 5
+    min_samples_leaf: 2
+    min_samples_split: 2
+- name: cart_reg
+  class: aspt.rbc_la:CARTReg
+  params:
+    leaf_lambda: 0.001
+- name: rbc_cart
+  class: aspt.rbc_la:RBCCARTReg
+  params:
+    leaf_lambda: 0.0
+- name: rbc_cart_reg
+  class: aspt.rbc_la:RBCCARTReg
+  params:
+    leaf_lambda: 0.001
+- name: gini_la_reg
+  class: aspt.rbc_la:RBCLAReg
+  params:
+    candidate_score: gini
+    leaf_lambda: 0.001
+- name: rbc_la
+  class: aspt.rbc_la:RBCLAReg
+  params:
+    candidate_score: rbc
+    leaf_lambda: 0.0
+- name: rbc_la_reg
+  class: aspt.rbc_la:RBCLAReg
+  params:
+    candidate_score: rbc
+    leaf_lambda: 0.001
+- name: rbc_sla_reg
+  class: aspt.rbc_la:RBCSLAReg
+  params:
+    candidate_score: rbc
+    leaf_lambda: 0.001
+validation:
+  strategy: stratified
+  folds: 5
+  seeds:
+  - 42
+  - 123
+  - 2026
+  inner_val_size: 0.2
+  selection_metric: macro_f1
+preprocessing:
+  impute: median
+  max_missing_rate: 0.5
+  drop_constant: true
+  add_indicator: false
+imbalance:
+- null
+robustness: []
+monitoring:
+  peak_memory: false
+  node_logs: false
+  train_metrics: true

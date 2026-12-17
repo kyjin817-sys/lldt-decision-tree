@@ -1,0 +1,74 @@
+# 탐색 확률 0.5 이상 실험 (12/15 지도교수 미팅 지적)
+# 기존 실험은 p, p_max 를 0.1·0.2·0.3 중 검증으로 골랐음. 여기서는 p 를 고정해 높이면서
+# CART 와 성능·예측 일치·실제 무작위 분할 비율이 어떻게 달라지는지 본다.
+# 깊이·최소 잎만 검증으로 고르고, 확률은 모델마다 고정. 분석 계획: 내부 분석 계획 문서 "탐색 확률 0.5 이상".
+experiment:
+  name: exp_highp
+  db: results/exp_highp.sqlite
+
+datasets: [secom, wine_quality, steel, seismic_bumps, hydraulic,
+           breast_cancer, ionosphere, sonar, qsar_biodeg, diabetic_retinopathy]
+
+models:
+  - name: cart
+    class: aspt.spt:CART
+    params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2}
+    param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10]}
+  # 전체 후보에서 무작위 (고정 확률 SPT)
+  - name: spt_p05
+    class: aspt.spt:SPT
+    params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2, p: 0.5}
+    param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10]}
+  - name: spt_p07
+    class: aspt.spt:SPT
+    params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2, p: 0.7}
+    param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10]}
+  - name: spt_p10
+    class: aspt.spt:SPT
+    params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2, p: 1.0}
+    param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10]}
+  # 상위 후보(최고 이득의 0.8배 이상)에서만 무작위 (Selective)
+  - name: selective_p05
+    class: aspt.spt:SelectiveSPT
+    params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2, p: 0.5, alpha: 0.8}
+    param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10]}
+  - name: selective_p07
+    class: aspt.spt:SelectiveSPT
+    params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2, p: 0.7, alpha: 0.8}
+    param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10]}
+  - name: selective_p10
+    class: aspt.spt:SelectiveSPT
+    params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2, p: 1.0, alpha: 0.8}
+    param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10]}
+  # 노드별 확률, 상한만 높임 (p_node = p_max(1-m))
+  - name: adaptive_pmax07
+    class: aspt.spt:AdaptiveSPT
+    params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2, p_max: 0.7, epsilon: 1.0e-6}
+    param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10]}
+  - name: aspt_pmax07
+    class: aspt.spt:ASPT
+    params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2, p_max: 0.7, alpha: 0.8, epsilon: 1.0e-6}
+    param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10]}
+
+validation:
+  strategy: stratified
+  folds: 5
+  seeds: [42, 123, 2026]
+  inner_val_size: 0.2
+  selection_metric: macro_f1
+  overrides:
+    secom: {strategy: forward}
+
+preprocessing:
+  impute: median
+  max_missing_rate: 0.5
+  drop_constant: true
+  add_indicator: false
+
+imbalance: [null]
+robustness: []
+
+monitoring:
+  peak_memory: true
+  node_logs: true
+  train_metrics: true

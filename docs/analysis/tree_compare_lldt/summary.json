@@ -1,0 +1,301 @@
+{
+ "reproduced": [
+  2310,
+  2340
+ ],
+ "random_depth_share": {
+  "0": 0.0132,
+  "1": 0.0376,
+  "2": 0.0639,
+  "3": 0.0976,
+  "4": 0.148,
+  "5": 0.171,
+  "6": 0.2118,
+  "7": 0.2571
+ },
+ "random_rate_by_depth": {
+  "0": 0.1346,
+  "1": 0.1966,
+  "2": 0.1783,
+  "3": 0.1723,
+  "4": 0.1714,
+  "5": 0.1686,
+  "6": 0.166,
+  "7": 0.1705
+ },
+ "by_location": [
+  {
+   "group": "루트",
+   "n": 210,
+   "mean": -0.0003,
+   "worse": 0.5143,
+   "agree": 0.8704,
+   "same": 0.061
+  },
+  {
+   "group": "깊이 1",
+   "n": 394,
+   "mean": -0.0056,
+   "worse": 0.5279,
+   "agree": 0.8917,
+   "same": 0.2527
+  },
+  {
+   "group": "깊이 2",
+   "n": 390,
+   "mean": -0.0027,
+   "worse": 0.5487,
+   "agree": 0.9232,
+   "same": 0.439
+  },
+  {
+   "group": "깊이 3 이상",
+   "n": 516,
+   "mean": -0.0023,
+   "worse": 0.4826,
+   "agree": 0.9593,
+   "same": 0.6613
+  },
+  {
+   "group": "무작위 분할 없음",
+   "n": 50,
+   "mean": 0.0005,
+   "worse": 0.0,
+   "agree": 0.9983,
+   "same": 1.0
+  }
+ ],
+ "random_models": [
+  "adaptive_spt",
+  "aspt",
+  "selective_spt",
+  "spt"
+ ],
+ "deterministic_by_first_diff": [
+  {
+   "model": "lldt",
+   "group": "CART와 같음",
+   "n": 5,
+   "mean": 0.0109,
+   "better": 0.4,
+   "agree": 0.9145
+  },
+  {
+   "model": "lldt",
+   "group": "깊이 1",
+   "n": 128,
+   "mean": 0.006,
+   "better": 0.5312,
+   "agree": 0.8995
+  },
+  {
+   "model": "lldt",
+   "group": "깊이 2",
+   "n": 77,
+   "mean": 0.0069,
+   "better": 0.6364,
+   "agree": 0.9051
+  },
+  {
+   "model": "lldt",
+   "group": "깊이 3 이상",
+   "n": 8,
+   "mean": -0.0126,
+   "better": 0.25,
+   "agree": 0.9883
+  },
+  {
+   "model": "lldt",
+   "group": "루트",
+   "n": 172,
+   "mean": 0.0125,
+   "better": 0.7384,
+   "agree": 0.8483
+  }
+ ],
+ "loc_by_model": [
+  {
+   "model": "adaptive_spt",
+   "group": "깊이 1",
+   "n": 90,
+   "mean": -0.0073
+  },
+  {
+   "model": "adaptive_spt",
+   "group": "깊이 2",
+   "n": 111,
+   "mean": -0.009
+  },
+  {
+   "model": "adaptive_spt",
+   "group": "깊이 3 이상",
+   "n": 141,
+   "mean": -0.0066
+  },
+  {
+   "model": "adaptive_spt",
+   "group": "루트",
+   "n": 35,
+   "mean": -0.0108
+  },
+  {
+   "model": "adaptive_spt",
+   "group": "무작위 분할 없음",
+   "n": 13,
+   "mean": 0.0
+  },
+  {
+   "model": "aspt",
+   "group": "깊이 1",
+   "n": 91,
+   "mean": 0.001
+  },
+  {
+   "model": "aspt",
+   "group": "깊이 2",
+   "n": 93,
+   "mean": 0.005
+  },
+  {
+   "model": "aspt",
+   "group": "깊이 3 이상",
+   "n": 143,
+   "mean": 0.0009
+  },
+  {
+   "model": "aspt",
+   "group": "루트",
+   "n": 46,
+   "mean": 0.0012
+  },
+  {
+   "model": "aspt",
+   "group": "무작위 분할 없음",
+   "n": 17,
+   "mean": 0.0
+  },
+  {
+   "model": "selective_spt",
+   "group": "깊이 1",
+   "n": 117,
+   "mean": -0.0011
+  },
+  {
+   "model": "selective_spt",
+   "group": "깊이 2",
+   "n": 88,
+   "mean": 0.0026
+  },
+  {
+   "model": "selective_spt",
+   "group": "깊이 3 이상",
+   "n": 101,
+   "mean": 0.001
+  },
+  {
+   "model": "selective_spt",
+   "group": "루트",
+   "n": 75,
+   "mean": 0.0046
+  },
+  {
+   "model": "selective_spt",
+   "group": "무작위 분할 없음",
+   "n": 9,
+   "mean": 0.0
+  },
+  {
+   "model": "spt",
+   "group": "깊이 1",
+   "n": 96,
+   "mean": -0.0157
+  },
+  {
+   "model": "spt",
+   "group": "깊이 2",
+   "n": 98,
+   "mean": -0.0077
+  },
+  {
+   "model": "spt",
+   "group": "깊이 3 이상",
+   "n": 131,
+   "mean": -0.0037
+  },
+  {
+   "model": "spt",
+   "group": "루트",
+   "n": 54,
+   "mean": -0.0017
+  },
+  {
+   "model": "spt",
+   "group": "무작위 분할 없음",
+   "n": 11,
+   "mean": 0.0024
+  }
+ ],
+ "by_model": [
+  {
+   "model": "adaptive_spt",
+   "n_internal": 60.3821,
+   "n_random": 8.6026,
+   "no_random": 0.0333,
+   "share_same": 0.4351,
+   "agree": 0.919,
+   "f1_diff": -0.0076
+  },
+  {
+   "model": "aspt",
+   "n_internal": 59.0,
+   "n_random": 9.3769,
+   "no_random": 0.0436,
+   "share_same": 0.4991,
+   "agree": 0.932,
+   "f1_diff": 0.0019
+  },
+  {
+   "model": "lldt",
+   "n_internal": 67.3949,
+   "n_random": 0.0,
+   "no_random": 1.0,
+   "share_same": 0.127,
+   "agree": 0.88,
+   "f1_diff": 0.0087
+  },
+  {
+   "model": "selective_spt",
+   "n_internal": 60.4564,
+   "n_random": 12.4949,
+   "no_random": 0.0231,
+   "share_same": 0.4179,
+   "agree": 0.922,
+   "f1_diff": 0.0014
+  },
+  {
+   "model": "spt",
+   "n_internal": 59.9231,
+   "n_random": 10.3436,
+   "no_random": 0.0282,
+   "share_same": 0.3782,
+   "agree": 0.9168,
+   "f1_diff": -0.0072
+  }
+ ],
+ "examples": [
+  {
+   "dataset": "oml_14",
+   "seed": 123,
+   "fold": 2,
+   "f1_diff": -0.12,
+   "agree": 0.68
+  },
+  {
+   "dataset": "oml_40994",
+   "seed": 2026,
+   "fold": 4,
+   "f1_diff": 0.0,
+   "agree": 1.0
+  }
+ ]
+}

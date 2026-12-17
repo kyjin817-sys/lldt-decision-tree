@@ -1,0 +1,51 @@
+# H4: 같은 추가 탐색 예산에서 제한적 Look-ahead(LLDT)가 무작위 Look-ahead보다 나은가.
+# 조건은 최종 비교(exp_final.yaml)와 같다: 데이터셋 10종, 층화 5-fold × seed 3개, SECOM 전진 분할,
+#   학습 fold 전처리, 학습 fold 내부 검증 20% 로 깊이·최소 잎 선택(9개 조합).
+# 무작위 Look-ahead(aspt.lookahead_random:RandomLookahead)는 LLDT와 부모 후보 수(parent_k)·자식 변수 수(q)가
+#   같고, 이득 순위 대신 무작위로 고른다(1순위 분할은 둘 다 항상 후보 0).
+# 분석 계획은 내부 분석 계획 문서 'H4' 절에 실행 전에 고정한다.
+experiment:
+  name: exp_h4
+  db: results/exp_h4.sqlite
+
+datasets: [secom, wine_quality, steel, seismic_bumps, hydraulic,
+           breast_cancer, ionosphere, sonar, qsar_biodeg, diabetic_retinopathy]
+
+models:
+  - name: cart
+    class: aspt.spt:CART
+    params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2}
+    param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10]}
+  - name: lldt
+    class: aspt.spt:ASPT_LLDT
+    params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2, p_max: 0.0, alpha: 0.8, epsilon: 1.0e-6,
+             parent_k: 3, lldt_alpha: 1.0, gain_tol: 1.0e-12, use_lookahead: true, stop_zero_gain: false}
+    param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10]}
+  - name: random_la
+    class: aspt.lookahead_random:RandomLookahead
+    params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2, p_max: 0.0, alpha: 0.8, epsilon: 1.0e-6,
+             parent_k: 3, lldt_alpha: 1.0, gain_tol: 1.0e-12, use_lookahead: true, stop_zero_gain: false}
+    param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10]}
+
+validation:
+  strategy: stratified
+  folds: 5
+  seeds: [42, 123, 2026]
+  inner_val_size: 0.2
+  selection_metric: macro_f1
+  overrides:
+    secom: {strategy: forward}
+
+preprocessing:
+  impute: median
+  max_missing_rate: 0.5
+  drop_constant: true
+  add_indicator: false
+
+imbalance: [null]
+robustness: []
+
+monitoring:
+  peak_memory: true
+  node_logs: true
+  train_metrics: true

@@ -1,0 +1,69 @@
+# Look-ahead·잎 벌점 계열의 데이터셋 10종 탐색 조건 평가(표 3과 표 4의 모델 구성을 맞춤), 묶음 b.
+# 분할·전처리·내부 검증·탐색 범위는 exp_final 과 같음. 모델 정의는 exp_all_search_ind 와 같음. CART는 exp_final 과 일치 확인용.
+experiment:
+  name: exp_la_search_10_b
+  db: results/exp_la_search_10_b.sqlite
+datasets:
+- secom
+- wine_quality
+- steel
+- seismic_bumps
+- hydraulic
+- breast_cancer
+- ionosphere
+- sonar
+- qsar_biodeg
+- diabetic_retinopathy
+models:
+- name: rbc_la_reg
+  class: aspt.rbc_la:RBCLATunable
+  params:
+    max_depth: 5
+    min_samples_leaf: 2
+    min_samples_split: 2
+    candidate_score: rbc
+    leaf_lambda: 0.001
+  param_grid:
+    max_depth: &id001
+    - 3
+    - 5
+    - 8
+    min_samples_leaf: &id002
+    - 2
+    - 5
+    - 10
+- name: gini_la_reg
+  class: aspt.rbc_la:RBCLATunable
+  params:
+    max_depth: 5
+    min_samples_leaf: 2
+    min_samples_split: 2
+    candidate_score: gini
+    leaf_lambda: 0.001
+  param_grid:
+    max_depth: *id001
+    min_samples_leaf: *id002
+validation:
+  strategy: stratified
+  folds: 5
+  seeds:
+  - 42
+  - 123
+  - 2026
+  inner_val_size: 0.2
+  selection_metric: macro_f1
+  overrides:
+    secom:
+      strategy: forward
+preprocessing:
+  impute: median
+  max_missing_rate: 0.5
+  drop_constant: true
+  add_indicator: false
+imbalance:
+- null
+robustness: []
+monitoring:
+  peak_memory: false
+  node_logs: false
+  train_metrics: true

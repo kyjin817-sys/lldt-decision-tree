@@ -1,0 +1,75 @@
+# 후보를 제한하지 않은 한 단계 Look-ahead(lldt_full: 모든 변수의 최적 분할을 후보로, 자식에서 모든 변수 평가) vs LLDT(K_c=3, q≈√d).
+# 독립 26종을 예상 소요 시간으로 8묶음 나눈 것 중 a. 분할·전처리·탐색 범위는 exp_all_search_ind_c 와 같음.
+experiment:
+  name: exp_full_la_ind_a
+  db: results/exp_full_la_ind_a.sqlite
+datasets:
+- oml_14
+models:
+- name: lldt
+  class: aspt.spt:ASPT_LLDT
+  params:
+    max_depth: 5
+    min_samples_leaf: 2
+    min_samples_split: 2
+    p_max: 0.0
+    alpha: 0.8
+    epsilon: 1.0e-06
+    parent_k: 3
+    lldt_alpha: 1.0
+    gain_tol: 1.0e-12
+    use_lookahead: true
+    stop_zero_gain: false
+  param_grid:
+    max_depth:
+    - 3
+    - 5
+    - 8
+    min_samples_leaf:
+    - 2
+    - 5
+    - 10
+- name: lldt_full
+  class: aspt.spt:ASPT_LLDT
+  params:
+    max_depth: 5
+    min_samples_leaf: 2
+    min_samples_split: 2
+    p_max: 0.0
+    alpha: 0.8
+    epsilon: 1.0e-06
+    parent_k: 1000
+    lldt_alpha: 1000.0
+    gain_tol: 1.0e-12
+    use_lookahead: true
+    stop_zero_gain: false
+  param_grid:
+    max_depth:
+    - 3
+    - 5
+    - 8
+    min_samples_leaf:
+    - 2
+    - 5
+    - 10
+validation:
+  strategy: group_auto
+  folds: 5
+  seeds:
+  - 42
+  - 123
+  - 2026
+  inner_val_size: 0.2
+  selection_metric: macro_f1
+preprocessing:
+  impute: median
+  max_missing_rate: 0.5
+  drop_constant: true
+  add_indicator: false
+imbalance:
+- null
+robustness: []
+monitoring:
+  peak_memory: false
+  node_logs: false
+  train_metrics: true
