@@ -537,3 +537,84 @@ def load_dataset(name: str) -> Dataset:
     if len(ds.X) != len(ds.y):
         raise ValueError(f"{name}: X/y 길이 불일치")
     return ds
+
+
+# ---------------------------------------------------------------------------
+# 향후 연구 점검(12/18): 클래스 수와 변수 수의 효과 분리용 파생 데이터. 원본 26종은 바꾸지 않음.
+#  - oml_<id>_bin : 다중 클래스 12종의 클래스를 표본 수가 비슷한 두 묶음으로 합친 이진 버전
+#                   (클래스를 표본 수 내림차순으로 보며 표본이 적은 묶음에 넣음). 변수·표본은 그대로.
+#  - oml_<id>_p16 : 변수 30개 이상인 11종에서 변수 16개만 남긴 버전(id를 seed로 한 무작위 선택).
+#                   클래스·표본은 그대로.
+# ---------------------------------------------------------------------------
+OPENML_MULTI_IDS = [11, 14, 28, 32, 54, 182, 458, 1475, 1497, 4538, 40499, 40984]
+OPENML_WIDE_IDS = [14, 28, 44, 182, 458, 1049, 1050, 1475, 1487, 4538, 40499]
+
+
+def _openml_binarized(did: int) -> Callable[[], Dataset]:
+    def load() -> Dataset:
+        base = _openml(did)()
+        counts = np.bincount(base.y)
+        group = np.zeros(len(counts), dtype=np.int64)
+        totals = [0, 0]
+        for c in sorted(range(len(counts)), key=lambda c: (-counts[c], c)):
+            g = 0 if totals[0] <= totals[1] else 1
+            group[c] = g
+            totals[g] += counts[c]
+        y = group[base.y]
+        pos = int(np.argmin(np.bincount(y)))
+        names = ["+".join(base.class_names[c] for c in range(len(counts)) if group[c] == g) for g in (0, 1)]
+        return Dataset(name=f"oml_{did}_bin", X=base.X, y=y, class_names=names, positive_class=pos,
+                       domain="general", description=base.description + " [classes merged to 2]",
+                       groups=base.groups)
+    return load
+
+
+def _openml_feature_subset(did: int, k: int = 16) -> Callable[[], Dataset]:
+    def load() -> Dataset:
+        base = _openml(did)()
+        cols = np.sort(np.random.default_rng(did).choice(base.X.shape[1], size=k, replace=False))
+        X = base.X.iloc[:, cols].reset_index(drop=True)
+        return Dataset(name=f"oml_{did}_p{k}", X=X, y=base.y, class_names=base.class_names,
+                       positive_class=base.positive_class, domain="general",
+                       description=base.description + f" [{k} of {base.X.shape[1]} features]",
+                       groups=exact_predictor_groups(X.to_numpy(dtype=np.float64)))
+    return load
+
+
+for _i in OPENML_MULTI_IDS:
+    _REGISTRY[f"oml_{_i}_bin"] = _openml_binarized(_i)
+for _i in OPENML_WIDE_IDS:
+    _REGISTRY[f"oml_{_i}_p16"] = _openml_feature_subset(_i)
+
+
+# ── 새 독립 검증용: Grinsztajn 외 [1] 수치형 분류 벤치마크 (OpenML suite 337) ──
+# 기존 설계 10종·독립 26종과 겹치지 않음. 실행 전에 고정한 규칙:
+#   표본이 10,000개를 넘으면 클래스 비율을 유지해 10,000개를 무작위 추출(seed = OpenML id).
+TABULAR_BENCH_IDS = [44089, 44120, 44121, 44122, 44123, 44125, 44126, 44128,
+                     44129, 44130, 45019, 45020, 45021, 45022, 45026, 45028]
+TABULAR_BENCH_CAP = 10_000
+
+
+def _openml_capped(did: int, cap: int = TABULAR_BENCH_CAP) -> Callable[[], Dataset]:
+    def load() -> Dataset:
+        base = _openml(did)()
+        n = len(base.y)
+        if n <= cap:
+            idx = np.arange(n)
+        else:
+            rng = np.random.default_rng(did)
+            parts = []
+            for c in np.unique(base.y):
+                ci = np.flatnonzero(base.y == c)
+                parts.append(rng.choice(ci, size=int(round(cap * len(ci) / n)), replace=False))
+            idx = np.sort(np.concatenate(parts))
+        X = base.X.iloc[idx].reset_index(drop=True)
+        return Dataset(name=f"tb_{did}", X=X, y=base.y[idx], class_names=base.class_names,
+                       positive_class=base.positive_class, domain="general",
+                       description=base.description + (f" [stratified {len(idx)} of {n}]" if n > cap else ""),
+                       groups=exact_predictor_groups(X.to_numpy(dtype=np.float64)))
+    return load
+
+
+for _i in TABULAR_BENCH_IDS:
+    _REGISTRY[f"tb_{_i}"] = _openml_capped(_i)

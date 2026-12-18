@@ -1,0 +1,126 @@
+# 추가 분석: 부모 후보 제한과 자식 평가 변수 제한을 하나씩만 켠 Ablation. 독립 26종, exp_all_search_ind_c 와 같은 조건.
+#  lldt            : K_c = 3,     q = min(d, max(3, ceil(sqrt d)))   (두 제한 모두)
+#  lldt_parent_only: K_c = 3,     q = d (lldt_alpha 1000)            (부모 후보 제한만)
+#  lldt_child_only : K_c = 전체(parent_k 1000), q ≈ sqrt d           (자식 변수 제한만)
+#  두 제한 모두 없음 = exp_full_la_ind_* 의 lldt_full, 없음(자식 이득 미사용) = CART. 시간은 같은 실험 안의 lldt 대비 비율로 봄. 탐색적.
+experiment:
+  name: exp_ablation_limits_ind
+  db: results/exp_ablation_limits_ind.sqlite
+datasets:
+- oml_11
+- oml_14
+- oml_28
+- oml_32
+- oml_37
+- oml_44
+- oml_54
+- oml_182
+- oml_458
+- oml_1049
+- oml_1050
+- oml_1053
+- oml_1063
+- oml_1067
+- oml_1068
+- oml_1462
+- oml_1464
+- oml_1475
+- oml_1487
+- oml_1489
+- oml_1497
+- oml_4538
+- oml_40499
+- oml_40983
+- oml_40984
+- oml_40994
+models:
+- name: lldt
+  class: aspt.spt:ASPT_LLDT
+  params:
+    max_depth: 5
+    min_samples_leaf: 2
+    min_samples_split: 2
+    p_max: 0.0
+    alpha: 0.8
+    epsilon: 1.0e-06
+    parent_k: 3
+    lldt_alpha: 1.0
+    gain_tol: 1.0e-12
+    use_lookahead: true
+    stop_zero_gain: false
+  param_grid:
+    max_depth:
+    - 3
+    - 5
+    - 8
+    min_samples_leaf:
+    - 2
+    - 5
+    - 10
+- name: lldt_parent_only
+  class: aspt.spt:ASPT_LLDT
+  params:
+    max_depth: 5
+    min_samples_leaf: 2
+    min_samples_split: 2
+    p_max: 0.0
+    alpha: 0.8
+    epsilon: 1.0e-06
+    parent_k: 3
+    lldt_alpha: 1000.0
+    gain_tol: 1.0e-12
+    use_lookahead: true
+    stop_zero_gain: false
+  param_grid:
+    max_depth:
+    - 3
+    - 5
+    - 8
+    min_samples_leaf:
+    - 2
+    - 5
+    - 10
+- name: lldt_child_only
+  class: aspt.spt:ASPT_LLDT
+  params:
+    max_depth: 5
+    min_samples_leaf: 2
+    min_samples_split: 2
+    p_max: 0.0
+    alpha: 0.8
+    epsilon: 1.0e-06
+    parent_k: 1000
+    lldt_alpha: 1.0
+    gain_tol: 1.0e-12
+    use_lookahead: true
+    stop_zero_gain: false
+  param_grid:
+    max_depth:
+    - 3
+    - 5
+    - 8
+    min_samples_leaf:
+    - 2
+    - 5
+    - 10
+validation:
+  strategy: group_auto
+  folds: 5
+  seeds:
+  - 42
+  - 123
+  - 2026
+  inner_val_size: 0.2
+  selection_metric: macro_f1
+preprocessing:
+  impute: median
+  max_missing_rate: 0.5
+  drop_constant: true
+  add_indicator: false
+imbalance:
+- null
+robustness: []
+monitoring:
+  peak_memory: false
+  node_logs: false
+  train_metrics: true

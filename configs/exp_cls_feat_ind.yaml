@@ -1,0 +1,81 @@
+# 추가 분석: 클래스 수와 변수 수의 효과 분리. 다중 클래스 12종을 이진으로 합친 버전(_bin)과
+# 변수 30개 이상 11종에서 변수 16개만 남긴 버전(_p16)에서 CART·LLDT를 비교. 원본 26종 결과와 데이터셋별로 짝지어 비교. 탐색적.
+experiment:
+  name: exp_cls_feat_ind
+  db: results/exp_cls_feat_ind.sqlite
+datasets:
+- oml_11_bin
+- oml_14_bin
+- oml_28_bin
+- oml_32_bin
+- oml_54_bin
+- oml_182_bin
+- oml_458_bin
+- oml_1475_bin
+- oml_1497_bin
+- oml_4538_bin
+- oml_40499_bin
+- oml_40984_bin
+- oml_14_p16
+- oml_28_p16
+- oml_44_p16
+- oml_182_p16
+- oml_458_p16
+- oml_1049_p16
+- oml_1050_p16
+- oml_1475_p16
+- oml_1487_p16
+- oml_4538_p16
+- oml_40499_p16
+models:
+- name: cart
+  class: aspt.spt:CART
+  params:
+    max_depth: 5
+    min_samples_leaf: 2
+    min_samples_split: 2
+  param_grid: &id001
+    max_depth:
+    - 3
+    - 5
+    - 8
+    min_samples_leaf:
+    - 2
+    - 5
+    - 10
+- name: lldt
+  class: aspt.spt:ASPT_LLDT
+  params:
+    max_depth: 5
+    min_samples_leaf: 2
+    min_samples_split: 2
+    p_max: 0.0
+    alpha: 0.8
+    epsilon: 1.0e-06
+    parent_k: 3
+    lldt_alpha: 1.0
+    gain_tol: 1.0e-12
+    use_lookahead: true
+    stop_zero_gain: false
+  param_grid: *id001
+validation:
+  strategy: group_auto
+  folds: 5
+  seeds:
+  - 42
+  - 123
+  - 2026
+  inner_val_size: 0.2
+  selection_metric: macro_f1
+preprocessing:
+  impute: median
+  max_missing_rate: 0.5
+  drop_constant: true
+  add_indicator: false
+imbalance:
+- null
+robustness: []
+monitoring:
+  peak_memory: false
+  node_logs: false
+  train_metrics: true
