@@ -51,7 +51,7 @@ $$
   <img src="docs/figures/lldt_vs_cart_by_dataset.png" width="60%" alt="데이터셋별 LLDT와 CART의 Macro-F1 차이">
 </p>
 
-한계와 향후 연구는 [논문](docs/paper/final.md) IX장, 제조 환경(결손·불균형) 추가 검증은 논문 V장 C와 발표 자료 부록 5에 있다.
+한계와 향후 연구는 [논문](docs/paper/final.md) X장, 제조 환경(결손·불균형) 추가 검증은 논문 V장 C와 발표 자료 부록 5에 있다.
 
 ## 추가 분석: 무엇이 효과를 내고, 어디서 유용한가
 
