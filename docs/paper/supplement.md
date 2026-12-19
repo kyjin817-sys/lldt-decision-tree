@@ -32,3 +32,11 @@
 | 40994 | climate-model-simulation-crashes | 540 | 18 | 2 | 아니오 | 0.7024 | 0.7161 | +1.38 |
 
 표본·변수는 전처리 전 OpenML 원본 기준이다. "그룹 분할"은 같은 특성 벡터가 반복되어 같은 벡터의 행을 한 fold에 묶은 데이터셋(16종)이다. Macro-F1은 층화 5-fold × seed 3개(15 run)의 평균이며, 깊이·최소 잎 탐색 조건이다(본문 Table 4와 같은 실험).
+
+## S2. 비교 모델의 분할 점수 (RBC)
+
+$$\text{Gain}_{\gamma,\eta} = \Delta(j, s)\left(\frac{n_R}{n}\cdot\frac{n_L}{n_L+\gamma} + \frac{n_L}{n}\cdot\frac{n_R}{n_R+\gamma}\right) - \eta \hat B$$
+
+$$\hat B = \frac{n_L n_R}{n^2}\left(\frac{\mathrm{Gini}(S_L)}{n_L-1}+\frac{\mathrm{Gini}(S_R)}{n_R-1}\right)$$
+
+축소 이득 CART는 $\eta = 0$이고 $\gamma$를 {0, 1, 5}에서 고른다. RBC-CART는 ($\gamma$, $\eta$) = (5, 1)이다. $\hat B$는 유한 표본에서 지니 이득이 커지는 편향을 근사한 것이며, 기존 불편 분할 방법을 재현하거나 불편성을 보장하지는 않는다.

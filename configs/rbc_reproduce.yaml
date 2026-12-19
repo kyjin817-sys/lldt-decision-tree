@@ -1,4 +1,4 @@
-# RBC-CART 재현 확인: 팀원 보고서(STEP 5-4)와 같은 고정 조건(깊이 5, 최소 잎 2, 하이퍼파라미터 탐색 없음).
+# RBC-CART 재현 확인: 개발 단계와 같은 고정 조건(깊이 5, 최소 잎 2, 하이퍼파라미터 탐색 없음).
 experiment:
   name: rbc_reproduce
   db: results/rbc_reproduce.sqlite

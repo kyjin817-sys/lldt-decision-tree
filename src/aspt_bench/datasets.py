@@ -183,7 +183,7 @@ def build_hydraulic_features(force: bool = False) -> pd.DataFrame:
 
     평균·표준편차·기울기는 합산 순서가 CPU·numpy 버전에 따라 달라 마지막 자리가 환경마다 다르다.
     그래서 공식 실행 환경(학과 서버)에서 만든 파일을 data/reference/ 에 두고, 있으면 그것을 쓴다.
-    이렇게 하면 서버·Mac·Colab 이 비트 단위로 같은 특성을 쓴다(configs/reference_env.json 의 해시로 확인).
+    이렇게 하면 실행 환경이 달라도 비트 단위로 같은 특성을 쓴다(configs/reference_env.json 의 해시로 확인).
     """
     reference = REFERENCE / f"hydraulic_features_{_HYD_FEATURE_VERSION}.parquet"
     if reference.exists() and not force:
@@ -358,7 +358,7 @@ name_dir = {"ionosphere": "ionosphere", "sonar": "sonar", "spambase": "spambase"
 # --------------------------------------------------------------------------- 합성 데이터 (Experiment 4)
 def make_synthetic(kind: str, n: int = 2000, noise: float = 0.0, n_noise_features: int = 0,
                    pos_ratio: float = 0.5, seed: int = 0) -> Dataset:
-    """기본 합성 데이터 생성기. 팀원 1이 설계를 확정하면 교체하거나 확장한다.
+    """기본 합성 데이터 생성기.
 
     kind: linear | xor | mixed | imbalanced_xor | noisy
     noise: 레이블 뒤집힘 비율, n_noise_features: 무관 변수 개수
@@ -468,9 +468,9 @@ for _name, (_ratio, _k) in SYNTHETIC_XOR_CONDITIONS.items():
     _REGISTRY[_name] = functools.partial(make_synthetic_xor, _ratio, _k, name=_name)
 
 # ---------------------------------------------------------------------------
-# 독립 평가용 OpenML-CC18 26종 (팀원 Selective v2.5 STEP 6-1~6-2B와 같은 목록·같은 처리)
+# 독립 평가용 OpenML-CC18 26종
 #  - 성능을 보지 않고 고른 데이터셋. 수치형 특성만, 결측은 그대로 둠(전처리는 학습 fold에서).
-#  - 클래스는 원래 레이블을 문자열 정렬한 순서로 0..K-1 (팀원 노트북과 같음).
+#  - 클래스는 원래 레이블을 문자열 정렬한 순서로 0..K-1.
 #  - groups: 특성 벡터가 완전히 같은 행끼리 묶은 그룹(+0/−0, NaN 표현 정규화). 분할 'group_auto'에서 씀.
 #  - 이진 분류의 positive_class 는 소수 클래스 인덱스(FNR 등 보조 지표용. Macro-F1에는 영향 없음).
 # ---------------------------------------------------------------------------
@@ -480,7 +480,7 @@ OPENML_DATASETS = [f"oml_{i}" for i in OPENML_IDS]
 
 
 def exact_predictor_groups(X: np.ndarray) -> np.ndarray:
-    """특성 벡터가 바이트 단위로 같은 행을 한 그룹으로 묶는다(팀원 노트북 STEP 6-2B와 같은 규칙)."""
+    """특성 벡터가 바이트 단위로 같은 행을 한 그룹으로 묶는다."""
     X = np.array(X, dtype=np.float64, order="C", copy=True)
     X[X == 0] = 0.0
     X[np.isnan(X)] = np.nan
@@ -492,10 +492,10 @@ def exact_predictor_groups(X: np.ndarray) -> np.ndarray:
 def _openml(did: int) -> Callable[[], Dataset]:
     def load() -> Dataset:
         from sklearn.datasets import fetch_openml
-        # parser="liac-arff": openml 패키지(팀원 노트북)와 숫자 읽기가 같음(pandas parser는 일부 값이 미세하게 다름)
+        # parser="liac-arff": openml 패키지와 숫자 읽기가 같음(pandas parser는 일부 값이 미세하게 다름)
         b = fetch_openml(data_id=did, as_frame=True, parser="liac-arff", data_home=str(RAW / "openml"))
         ignore = [c for c in (b.details.get("ignore_attribute") or []) if c in b.data.columns]
-        X = b.data.drop(columns=ignore)  # OpenML 이 무시하라고 지정한 열 제외(팀원: include_ignore_attribute=False)
+        X = b.data.drop(columns=ignore)  # OpenML 이 무시하라고 지정한 열 제외
         if not all(pd.api.types.is_numeric_dtype(X[c]) for c in X.columns):
             raise ValueError(f"oml_{did}: 수치형이 아닌 특성이 있음")
         y_raw = pd.Series(b.target).reset_index(drop=True).astype(object)
@@ -520,7 +520,7 @@ PLAN_DATASETS = ["secom", "wine_quality", "steel", "seismic_bumps", "hydraulic",
 
 
 def register_dataset(name: str, loader: Callable[[], Dataset]) -> None:
-    """외부(팀원) 데이터셋 등록용."""
+    """외부 데이터셋 등록용."""
     _REGISTRY[name] = loader
     load_dataset.cache_clear()
 

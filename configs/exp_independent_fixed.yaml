@@ -1,5 +1,5 @@
-# 독립 평가 보조: 깊이 5·최소 잎 2 고정 조건(팀원 원래 계획의 조건). 하이퍼파라미터 탐색 없음.
-# SPT p = 0.2, 축소 CART γ = 5, RBC_G5 γ = 5·η = 1 (팀원 고정값). 분석 계획은 실행 전에 고정함.
+# 독립 평가 보조: 깊이 5·최소 잎 2 고정 조건. 하이퍼파라미터 탐색 없음.
+# SPT p = 0.2, 축소 CART γ = 5, RBC_G5 γ = 5·η = 1 (고정값). 분석 계획은 실행 전에 고정함.
 experiment:
   name: exp_independent_fixed
   db: results/exp_independent_fixed.sqlite

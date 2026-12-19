@@ -1,4 +1,4 @@
-# Experiment 4: 합성 데이터 (생성 규칙은 팀원 1 설계 확정 후 datasets.make_synthetic 수정)
+# Experiment 4: 합성 데이터 (생성 규칙: datasets.make_synthetic)
 experiment:
   name: exp4_synthetic
   db: results/exp4_synthetic.sqlite

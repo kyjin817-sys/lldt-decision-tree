@@ -1,6 +1,6 @@
 """공통 모델 인터페이스와 참고(reference) 모델.
 
-팀원 구현체(CART·SPT·Adaptive SPT 등)는 아래 규약만 지키면 YAML 에서 ``class: "aspt.spt:SPT"`` 로 실행된다.
+모델 구현체(CART·SPT·Adaptive SPT 등)는 아래 규약만 지키면 YAML 에서 ``class: "aspt.spt:SPT"`` 로 실행된다.
 
 필수
     __init__(..., random_state=None)     # random_state 인자를 받으면 실행기가 seed 를 넣어 준다

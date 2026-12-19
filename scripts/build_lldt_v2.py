@@ -1,12 +1,12 @@
-"""고운의 LLDT v2 노트북에서 최종 모델 코드를 모듈 하나로 조립한다 → src/aspt/lldt_v2.py
+"""LLDT v2 노트북에서 최종 모델 코드를 모듈 하나로 조립한다 → src/aspt/lldt_v2.py
 
     python scripts/build_lldt_v2.py
 
 노트북(LLDT_v2_Research.ipynb)은 다른 노트북(LLDT_Research.ipynb)의 셀을 문자열로 가져와
 치환한 뒤 exec 하는 방식으로 모델을 만든다. 이 스크립트는 그 과정을 그대로 재현한다.
-  - 같은 셀, 같은 문자열 치환(노트북 STEP 11, 24, 28)을 같은 순서로 적용
+  - 같은 셀, 같은 문자열 치환(노트북 순서)을 같은 순서로 적용
   - 각 셀에서는 함수·클래스 정의와 대문자 상수만 가져오고, 검증·출력 코드는 뺀다
-  - 최종 설정은 노트북 STEP 32와 같다(원본 class_separation_scores 사용)
+  - 최종 설정은 노트북과 같다(원본 class_separation_scores 사용)
 알고리즘은 바꾸지 않는다. 깊이·최소 잎 크기는 노트북에서 전역 상수이므로,
 공통 환경용 래퍼(LLDTv2Model)가 학습할 때만 이 상수를 인스턴스 값으로 바꿔 쓴다.
 """
@@ -38,7 +38,7 @@ def defs_only(code, keep_consts=()):
     return "\n\n\n".join(out)
 
 
-# --- 노트북 STEP 11: 기존 LLDT 클래스 추출과 수정 (LLDT_v2 셀 10과 동일한 치환)
+# --- 기존 LLDT 클래스 추출과 수정 (LLDT_v2 셀 10과 동일한 치환)
 original_source = src(ORIG, 41)
 class_source = original_source[
     original_source.index("class LookaheadDecisionTree:"):
@@ -72,7 +72,7 @@ new_tie_break = """
 assert old_tie_break.strip() in class_source
 class_source = class_source.replace(old_tie_break.strip(), new_tie_break.strip())
 
-# --- 노트북 STEP 24: 부모 후보 선정 메서드 분리 (LLDT_v2 셀 23)
+# --- 부모 후보 선정 메서드 분리 (LLDT_v2 셀 23)
 old_parent_selection = """
             candidates = (
                 ranked
@@ -102,7 +102,7 @@ parent_method_source = """
 v2_base_source = v2_base_source.replace("    def fit(self, X, y):", parent_method_source + "    def fit(self, X, y):")
 v2_base_source = v2_base_source.replace("class BaselineDecisionTree:", "class ConfigurableDecisionTree:")
 
-# --- 노트북 STEP 28: 자식 노드 평가 메서드 분리 (LLDT_v2 셀 27)
+# --- 자식 노드 평가 메서드 분리 (LLDT_v2 셀 27)
 old_child_evaluation = """
                     gains = np.array([
                         self._child_gain(
@@ -150,10 +150,10 @@ combined_source = combined_source.replace("    def _grow(self, X, y, depth):", c
 combined_source = combined_source.replace("class ConfigurableDecisionTree:", "class AdaptiveChildDecisionTree:")
 
 HEADER = '''"""
-LLDT v2 (고운, LLDT_v2_Research.ipynb main 커밋 3398630) — 자동 생성 파일, 직접 고치지 말 것.
+LLDT v2 — 자동 생성 파일, 직접 고치지 말 것.
 
 scripts/build_lldt_v2.py 가 노트북과 같은 셀·같은 문자열 치환으로 조립했다. 알고리즘은 바꾸지 않았다.
-최종 설정(노트북 STEP 32): parent_k=3, child_feature_rule="sqrt", diversity_weight=0.5,
+최종 설정: parent_k=3, child_feature_rule="sqrt", diversity_weight=0.5,
 pool_factor=5, child_method="hybrid", 원본 class_separation_scores 사용.
 공통 실험 환경에서는 맨 아래 LLDTv2Model 을 쓴다.
 """
@@ -179,11 +179,11 @@ parts = [
     defs_only(src(ORIG, 13), keep_consts=("GAIN_TOL",)),
     defs_only(src(ORIG, 14)),
     defs_only(src(ORIG, 15)),
-    "# ---- LLDT_Research 셀 41 → 노트북 STEP 11 치환: BaselineDecisionTree",
+    "# ---- LLDT_Research 셀 41 → 원본 구현 치환: BaselineDecisionTree",
     class_source,
-    "# ---- 노트북 STEP 24 치환: ConfigurableDecisionTree",
+    "# ---- 원본 구현 치환: ConfigurableDecisionTree",
     v2_base_source,
-    "# ---- 노트북 STEP 28 치환: AdaptiveChildDecisionTree",
+    "# ---- 원본 구현 치환: AdaptiveChildDecisionTree",
     combined_source,
     "# ---- LLDT_v2 셀 17, 19, 21: 부모 후보 다양성",
     defs_only(src(V2, 17)),

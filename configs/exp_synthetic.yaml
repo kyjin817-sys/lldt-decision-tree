@@ -2,7 +2,7 @@
 # 데이터: aspt_bench.datasets.make_synthetic_xor (n 2000, 레이블 잡음 10%, 조건은 SYNTHETIC_XOR_CONDITIONS).
 #   syn_base(양성 50%, 무관 변수 1개) → syn_imbalanced(6.6%) → syn_highdim(무관 201개) → syn_secom_like(6.6% + 무관 201개)
 # 모델·탐색 범위·검증 절차는 최종 비교(exp_final.yaml)와 같고, 정규화 2종을 더한다(정의는 exp_independent.yaml 과 같음).
-# 분석 계획은 내부 분석 계획 문서 '합성 데이터' 절에 실행 전에 고정한다.
+# 분석 계획은 실행 전에 고정했다.
 experiment:
   name: exp_synthetic
   db: results/exp_synthetic.sqlite

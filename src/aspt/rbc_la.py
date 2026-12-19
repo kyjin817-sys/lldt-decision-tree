@@ -1,5 +1,5 @@
 """
-RBC Look-ahead (팀원 최종 노트북 06_RBC_Lookahead.ipynb) — 자동 생성 파일, 직접 고치지 말 것.
+RBC Look-ahead — 자동 생성 파일, 직접 고치지 말 것.
 
 scripts/build_rbc_la.py 가 노트북의 함수·클래스 정의를 원문 그대로 조립했다. 노트북 SHA256: 041328a76dc4e173
 동결 모델 RBC_SLA_Reg = RBC 후보 순위 + 상위 2레벨 Look-ahead(K=2, Gini rollout) + 리프 벌점 λ=0.001

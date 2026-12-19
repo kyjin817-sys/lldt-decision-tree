@@ -2,7 +2,7 @@
 
   data            데이터셋 10종(+합성) 로드 확인 및 요약
   build-cache     Hydraulic 특성 추출 캐시 + fold 인덱스 생성
-  check-model     팀원 모델이 공통 인터페이스를 지키는지 점검  (예: check-model aspt.spt:SPT)
+  check-model     모델이 공통 인터페이스를 지키는지 점검  (예: check-model aspt.spt:SPT)
   run             YAML 설정으로 실험 실행                         (예: run configs/smoke.yaml)
   report          SQLite 결과를 CSV·Markdown 으로 요약           (예: report results/smoke.sqlite)
 """

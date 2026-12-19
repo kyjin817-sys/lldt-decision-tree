@@ -148,7 +148,7 @@ class RegularizedASPTv2(RegularizedGainMixin, QualityAdaptiveSPT):
 
 
 # ---------------------------------------------------------------------------
-# 팀원 Selective v2 B 의 정규화 이득 (Selective_v2_Research.ipynb, 보고서 식 그대로)
+# Selective v2 B 의 정규화 이득
 #   G_B = G_gini × R,  R = (n_R/n)·n_L/(n_L+γ) + (n_L/n)·n_R/(n_R+γ)
 # γ = 0 이면 R = 1 이므로 기존 지니 이득과 같다. 자식 노드가 작을수록 이득이 줄어든다.
 # ---------------------------------------------------------------------------
@@ -184,7 +184,7 @@ class ShrinkCART(ShrinkGainMixin, CART):
 
 
 class ShrinkSelectiveSPT(ShrinkGainMixin, SelectiveSPT):
-    """팀원 Selective v2 B: 축소 이득 + Selective 후보 제한(α)."""
+    """Selective v2 B: 축소 이득 + Selective 후보 제한(α)."""
 
     def __init__(self, max_depth=5, min_samples_leaf=2, min_samples_split=2, p=0.2, alpha=0.8,
                  shrink_gamma=0.0, random_state=None):

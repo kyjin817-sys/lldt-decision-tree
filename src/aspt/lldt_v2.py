@@ -1,8 +1,8 @@
 """
-LLDT v2 (고운, LLDT_v2_Research.ipynb main 커밋 3398630) — 자동 생성 파일, 직접 고치지 말 것.
+LLDT v2 — 자동 생성 파일, 직접 고치지 말 것.
 
 scripts/build_lldt_v2.py 가 노트북과 같은 셀·같은 문자열 치환으로 조립했다. 알고리즘은 바꾸지 않았다.
-최종 설정(노트북 STEP 32): parent_k=3, child_feature_rule="sqrt", diversity_weight=0.5,
+최종 설정: parent_k=3, child_feature_rule="sqrt", diversity_weight=0.5,
 pool_factor=5, child_method="hybrid", 원본 class_separation_scores 사용.
 공통 실험 환경에서는 맨 아래 LLDTv2Model 을 쓴다.
 """
@@ -148,7 +148,7 @@ def evaluate_two_step(
 
     count_before = evaluator.split_eval_count_
 
-    # STEP 1: 현재 후보를 기준으로 가상 분할
+    # 현재 후보를 기준으로 가상 분할
     left_mask = (
         X[:, candidate.feature]
         < candidate.threshold
@@ -181,7 +181,7 @@ def evaluate_two_step(
         atol=1e-10
     )
 
-    # STEP 2: 두 자식 노드의 최적 분할 탐색
+    # 두 자식 노드의 최적 분할 탐색
     left_gain = best_child_gain(
         evaluator,
         X_left,
@@ -380,7 +380,7 @@ def lookahead_search(
     return summary, candidate_df
 
 
-# ---- LLDT_Research 셀 41 → 노트북 STEP 11 치환: BaselineDecisionTree
+# ---- LLDT_Research 셀 41 → 원본 구현 치환: BaselineDecisionTree
 
 
 class BaselineDecisionTree:
@@ -437,7 +437,7 @@ class BaselineDecisionTree:
 
     # --------------------------------------------------------
     # 2. 가상 자식 노드 탐색 변수 선정
-    # STEP 26에서 추가된 메서드
+    # 추가된 메서드
     # --------------------------------------------------------
 
     def _select_child_features(self, ranked, q):
@@ -642,7 +642,7 @@ class BaselineDecisionTree:
                     X.shape[1]
                 )
 
-                # STEP 26 수정 부분
+                # 수정 부분
                 # 변수 선정 방식을 별도 메서드로 분리
 
                 child_features = (
@@ -1046,7 +1046,7 @@ class BaselineDecisionTree:
 
 
 
-# ---- 노트북 STEP 24 치환: ConfigurableDecisionTree
+# ---- 원본 구현 치환: ConfigurableDecisionTree
 
 
 class ConfigurableDecisionTree:
@@ -1103,7 +1103,7 @@ class ConfigurableDecisionTree:
 
     # --------------------------------------------------------
     # 2. 가상 자식 노드 탐색 변수 선정
-    # STEP 26에서 추가된 메서드
+    # 추가된 메서드
     # --------------------------------------------------------
 
     def _select_child_features(self, ranked, q):
@@ -1311,7 +1311,7 @@ class ConfigurableDecisionTree:
                     X.shape[1]
                 )
 
-                # STEP 26 수정 부분
+                # 수정 부분
                 # 변수 선정 방식을 별도 메서드로 분리
 
                 child_features = (
@@ -1715,7 +1715,7 @@ class ConfigurableDecisionTree:
 
 
 
-# ---- 노트북 STEP 28 치환: AdaptiveChildDecisionTree
+# ---- 원본 구현 치환: AdaptiveChildDecisionTree
 
 
 class AdaptiveChildDecisionTree:
@@ -1772,7 +1772,7 @@ class AdaptiveChildDecisionTree:
 
     # --------------------------------------------------------
     # 2. 가상 자식 노드 탐색 변수 선정
-    # STEP 26에서 추가된 메서드
+    # 추가된 메서드
     # --------------------------------------------------------
 
     def _select_child_features(self, ranked, q):
@@ -1997,7 +1997,7 @@ class AdaptiveChildDecisionTree:
                     X.shape[1]
                 )
 
-                # STEP 26 수정 부분
+                # 수정 부분
                 # 변수 선정 방식을 별도 메서드로 분리
 
                 child_features = (

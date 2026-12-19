@@ -1,6 +1,6 @@
 # 트리 구조 비교: LLDT와 확률적 분할 4종 (독립 26종)
 
-논문 VII-A(표 8)의 근거임. 2026-12-17.
+논문 VII-A(Table 8)의 근거임. 2026-12-17.
 
 - 대상: exp_all_search_ind_a(cart, spt, adaptive_spt, selective_spt), _b(aspt), _c(lldt)
 - 방법: 각 run의 fold·전처리·선택된 하이퍼파라미터·모델 seed로 다시 학습하고, 같은 fold의 CART 트리와 노드 단위로 비교함. "처음 달라진 깊이"는 CART와 다른 분할(무작위 포함)이 처음 나타난 깊이임.

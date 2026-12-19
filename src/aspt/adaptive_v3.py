@@ -276,13 +276,13 @@ class QualityAdaptiveSPT(AdaptiveSPTv2):
             ascending=[False, True]
         ).reset_index(drop=True)
 
-        # STEP 15: 상대 점수 차이
+        # 상대 점수 차이
         relative_gap = calculate_relative_gap(
             feature_results,
             epsilon=self.epsilon
         )
 
-        # STEP 16: 모델별 탐색 확률 결정 (수정)
+        # 모델별 탐색 확률 결정 (수정)
         p_node = self._get_split_probability(
             feature_results
         )

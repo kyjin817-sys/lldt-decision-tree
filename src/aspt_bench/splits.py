@@ -28,7 +28,7 @@ def _make_folds(ds: Dataset, strategy: str, n_folds: int, seed: int) -> list[Fol
         return [(tr, te) for tr, te in skf.split(np.zeros(ds.n_samples), ds.y)]
     if strategy == "group_auto":
         # 같은 특성 벡터가 학습·시험에 동시에 들어가지 않게 묶는다. 중복이 없으면 stratified 와 같다
-        # (팀원 Selective v2.5 STEP 6-2B와 같은 규칙: StratifiedGroupKFold(shuffle, random_state=seed)).
+        # (StratifiedGroupKFold(shuffle, random_state=seed)).
         g = ds.groups
         if g is None or len(np.unique(g)) == ds.n_samples:
             skf = StratifiedKFold(n_splits=n_folds, shuffle=True, random_state=seed)

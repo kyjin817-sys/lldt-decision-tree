@@ -1,4 +1,4 @@
-"""팀원의 RBC Look-ahead 최종 노트북에서 모델 코드를 모듈 하나로 조립한다 → src/aspt/rbc_la.py
+"""RBC Look-ahead 최종 노트북에서 모델 코드를 모듈 하나로 조립한다 → src/aspt/rbc_la.py
 
     python scripts/build_rbc_la.py 06_RBC_Lookahead.ipynb
 
@@ -38,7 +38,7 @@ for i, names in KEEP.items():
     assert found == set(names), (i, set(names) - found)
 
 HEADER = f'''"""
-RBC Look-ahead (팀원 최종 노트북 06_RBC_Lookahead.ipynb) — 자동 생성 파일, 직접 고치지 말 것.
+RBC Look-ahead — 자동 생성 파일, 직접 고치지 말 것.
 
 scripts/build_rbc_la.py 가 노트북의 함수·클래스 정의를 원문 그대로 조립했다. 노트북 SHA256: {hashlib.sha256(NB.read_bytes()).hexdigest()[:16]}
 동결 모델 RBC_SLA_Reg = RBC 후보 순위 + 상위 2레벨 Look-ahead(K=2, Gini rollout) + 리프 벌점 λ=0.001

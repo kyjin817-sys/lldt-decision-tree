@@ -1,5 +1,5 @@
-# 팀원 Selective v2 B 의 축소 이득(G × R, γ)을 최종 비교와 같은 조건에서 평가한다. 팀원 보고서는 깊이 5 고정 조건(γ = 5).
-# 분석 계획: 내부 분석 계획 문서 '팀원 축소 이득' 절 (실행 전 고정). CART 는 같은 DB 비교·재현 확인용.
+# 축소 이득(G × R, γ)을 최종 비교와 같은 조건에서 평가한다. 개발 단계 결과는 깊이 5 고정 조건(γ = 5).
+# 분석 계획은 실행 전에 고정함. CART 는 같은 DB 비교·재현 확인용.
 experiment:
   name: exp_shrink_final
   db: results/exp_shrink_final.sqlite

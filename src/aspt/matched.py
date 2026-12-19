@@ -1,7 +1,7 @@
 """
 실험 2: 평균 탐색 확률을 맞춘 고정 확률 SPT (Matched SPT)
 
-03_ASPT_Development.ipynb STEP 22-3 의 run_matched_p_experiment 절차를 모델 하나로 감쌌다.
+run_matched_p_experiment 절차를 모델 하나로 감쌌다.
 같은 학습 데이터, 같은 하이퍼파라미터, 같은 random_state 로
   1) AdaptiveSPT 를 먼저 학습하고
   2) 그 트리의 분할 노드 p_node 평균(matched_p)을 구한 뒤

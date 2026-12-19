@@ -1,6 +1,6 @@
 # Look-ahead 확인 실험: 독립 26종, 하이퍼파라미터 탐색 조건(깊이 {3,5,8} × 최소 잎 {2,5,10}, 내부 검증).
 # 깊이 5 고정 조건에서 LLDT·RBC_LA가 CART보다 높았던 결과(사전 계획 밖)를 탐색 조건에서 확인한다.
-# 분할·전처리는 exp_independent 와 같다. 분석 계획: 내부 분석 계획 문서 'Look-ahead 확인 실험' 절.
+# 분할·전처리는 exp_independent 와 같다.
 experiment:
   name: exp_la_search_ind
   db: results/exp_la_search_ind.sqlite

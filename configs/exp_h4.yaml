@@ -3,7 +3,7 @@
 #   학습 fold 전처리, 학습 fold 내부 검증 20% 로 깊이·최소 잎 선택(9개 조합).
 # 무작위 Look-ahead(aspt.lookahead_random:RandomLookahead)는 LLDT와 부모 후보 수(parent_k)·자식 변수 수(q)가
 #   같고, 이득 순위 대신 무작위로 고른다(1순위 분할은 둘 다 항상 후보 0).
-# 분석 계획은 내부 분석 계획 문서 'H4' 절에 실행 전에 고정한다.
+# 분석 계획은 실행 전에 고정했다.
 experiment:
   name: exp_h4
   db: results/exp_h4.sqlite

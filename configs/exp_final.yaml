@@ -1,9 +1,9 @@
 # 최종 비교 (Ablation, 표 3-1): 단일 트리 7종 + 참고 모델을 데이터셋 10종에서 같은 조건으로 비교한다.
-# 팀원 Colab 결과(STEP 22~25, LLDT 보고서)는 조건이 서로 달라 직접 비교할 수 없으므로, 이 설정으로 통일한다.
+# 개발 단계 결과는 조건이 서로 달라 직접 비교할 수 없으므로, 이 설정으로 통일한다.
 # 조건은 실험 1(exp1_all.yaml)과 같다: 층화 5-fold × seed 3개, SECOM 전진 분할, 학습 fold 전처리,
 #   학습 fold 내부 검증 20% 로 하이퍼파라미터 선택(SECOM 은 시간 순서).
-# 탐색 예산: 확률적 모델은 후보 조합 27개(깊이 3 × 최소 잎 3 × 확률 3). α, K 등 나머지는 팀원이 정한 값으로 고정.
-# 분석 계획(무엇을 어떤 검정으로 볼지)은 내부 분석 계획 문서 에 실행 전에 고정한다.
+# 탐색 예산: 확률적 모델은 후보 조합 27개(깊이 3 × 최소 잎 3 × 확률 3). α, K 등 나머지는 설계 단계에서 정한 값으로 고정.
+# 분석 계획(무엇을 어떤 검정으로 볼지)은 실행 전에 고정했다.
 experiment:
   name: exp_final
   db: results/exp_final.sqlite
@@ -30,16 +30,16 @@ models:
     class: aspt.spt:SelectiveSPT
     params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2, p: 0.2, alpha: 0.8}
     param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10], p: [0.1, 0.2, 0.3]}
-  - name: aspt                       # Adaptive 확률 + Selective 후보 제한 (지빈)
+  - name: aspt                       # Adaptive 확률 + Selective 후보 제한
     class: aspt.spt:ASPT
     params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2, p_max: 0.3, alpha: 0.8, epsilon: 1.0e-6}
     param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10], p_max: [0.1, 0.2, 0.3]}
-  - name: lldt                       # 제한적 Look-ahead 단독 (고운). ASPT_LLDT 에서 p_max=0 이면 무작위 분할 없음
+  - name: lldt                       # 제한적 Look-ahead 단독. ASPT_LLDT 에서 p_max=0 이면 무작위 분할 없음
     class: aspt.spt:ASPT_LLDT
     params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2, p_max: 0.0, alpha: 0.8, epsilon: 1.0e-6,
              parent_k: 3, lldt_alpha: 1.0, gain_tol: 1.0e-12, use_lookahead: true, stop_zero_gain: false}
     param_grid: {max_depth: [3, 5, 8], min_samples_leaf: [2, 5, 10]}
-  - name: aspt_lldt                  # ASPT + LLDT 결합 (지빈)
+  - name: aspt_lldt                  # ASPT + LLDT 결합
     class: aspt.spt:ASPT_LLDT
     params: {max_depth: 5, min_samples_leaf: 2, min_samples_split: 2, p_max: 0.3, alpha: 0.8, epsilon: 1.0e-6,
              parent_k: 3, lldt_alpha: 1.0, gain_tol: 1.0e-12, use_lookahead: true, stop_zero_gain: false}

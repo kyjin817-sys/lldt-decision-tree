@@ -7,15 +7,15 @@ Models:
     AdaptiveSPT
     SelectiveSPT
     ASPT        (Adaptive 확률 + Selective 후보 제한)
-    ASPT_LLDT   (ASPT + 고운의 제한적 Look-ahead; p_max=0 이면 LLDT 단독)
+    ASPT_LLDT   (ASPT + 제한적 Look-ahead; p_max=0 이면 LLDT 단독)
 
 Criterion: Gini
 Random Policy: Node-level probabilistic split
 
 출처:
-    CART~SelectiveSPT: 02_SPT_Baseline.ipynb STEP 14~19 (팀원 Colab 구현)
-    ASPT, ASPT_LLDT : ASPT_LLDT_Final_Export.zip 의 src/aspt/spt.py (03·04 노트북, 2026-12-06)
-알고리즘은 수정하지 않았다. 노트북을 고치면 이 파일도 같이 갱신한다.
+    CART~SelectiveSPT: 확률적 분할 기본 구현
+    ASPT, ASPT_LLDT : 결합 모델 구현
+공통 실험 환경에서 쓰도록 모듈 하나로 모았다.
 """
 
 import numpy as np
@@ -151,7 +151,7 @@ class AdaptiveSPT:
 
             # 인접한 두 값이 아주 가까우면 중간값이 반올림으로 왼쪽 값과 같아진다.
             # 그러면 X < threshold 분할이 계산한 분할과 달라지므로 오른쪽 값을 쓴다
-            # (2026-12-11 수정, Hydraulic에서만 발생. 팀원 Selective v2 보고서에서 발견)
+            # (Hydraulic에서만 발생.)
             thresholds = np.where(
                 thresholds <= values[positions - 1],
                 values[positions],
@@ -270,13 +270,13 @@ class AdaptiveSPT:
             ascending=[False, True]
         ).reset_index(drop=True)
 
-        # STEP 15: 상대 점수 차이
+        # 상대 점수 차이
         relative_gap = calculate_relative_gap(
             feature_results,
             epsilon=self.epsilon
         )
 
-        # STEP 16: 모델별 탐색 확률 결정 (수정)
+        # 모델별 탐색 확률 결정 (수정)
         p_node = self._get_split_probability(
             feature_results
         )
@@ -874,7 +874,7 @@ class ASPT_LLDT(ASPT):
 
         scores = np.asarray(scores)
 
-        # 고운의 LLDT와 동일한 동점 처리
+        # LLDT와 동일한 동점 처리
         best_idx = int(np.flatnonzero(
             scores >= scores.max() - self.gain_tol
         )[0])
@@ -1086,7 +1086,7 @@ class ASPT_LLDT(ASPT):
 
             split_type = "greedy"
 
-            # 고운의 LLDT 탐색 가능 조건
+            # LLDT 탐색 가능 조건
 
             can_lookahead = (
                 self.use_lookahead

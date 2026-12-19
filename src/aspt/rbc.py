@@ -1,5 +1,5 @@
 """
-RBC-CART (팀원 Selective v2.5, research/rbc-cart 브랜치 커밋 241c940) — 자동 생성 파일, 직접 고치지 말 것.
+RBC-CART — 자동 생성 파일, 직접 고치지 말 것.
 
 scripts/build_rbc.py 가 노트북 셀 7·9·10의 함수·클래스 정의를 원문 그대로 조립했다. 노트북 SHA256: d3b5949c1af3293e
 점수: S(s) = Gini(s) · R_γ(s) − η·B(s) − β·σ(s). 최종 RBC-CART 는 γ=5, η=1, β=0.
@@ -1333,7 +1333,7 @@ class RBCCART(HybridUncertaintyCART):
 
 # ---------------------------------------------------------------------------
 # 공통 실험 환경용 래퍼 (scripts/build_rbc.py 가 추가). RBCCART 는 깊이 5·최소 잎 2가 고정이라,
-# 같은 알고리즘(HybridUncertaintyCART)을 깊이·최소 잎·γ·η·β 를 인자로 받아 만든다(κ=0, smooth_a=8 은 팀원 값).
+# 같은 알고리즘(HybridUncertaintyCART)을 깊이·최소 잎·γ·η·β 를 인자로 받아 만든다(κ=0, smooth_a=8 은 고정값).
 # 기본값(깊이 5, 최소 잎 2, γ 5)에서는 RBCCART 와 같다.
 # ---------------------------------------------------------------------------
 class RBCCARTTunable(HybridUncertaintyCART):
