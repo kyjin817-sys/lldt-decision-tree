@@ -27,6 +27,13 @@ def load_frames(db: str | Path, experiment_id: int | None = None):
     met = pd.read_sql(f"SELECT m.* FROM metrics m JOIN model_runs r USING(run_id) WHERE {where}", con)
     res = pd.read_sql(f"SELECT s.* FROM resources s JOIN model_runs r USING(run_id) WHERE {where}", con)
     con.close()
+    # 같은 학습(run_key)이 두 번 저장되면 일부 fold 만 두 번 세어 평균이 틀어지므로 처음 것만 쓴다
+    first = runs.sort_values("run_id").drop_duplicates("run_key")
+    if len(first) < len(runs):
+        print(f"중복 저장된 학습 {len(runs) - len(first)}건 제외")
+        runs = first.reset_index(drop=True)
+        met = met[met.run_id.isin(runs.run_id)].reset_index(drop=True)
+        res = res[res.run_id.isin(runs.run_id)].reset_index(drop=True)
     runs["imbalance"] = runs["imbalance_ratio"].map(lambda v: "none" if pd.isna(v) else f"{v:g}")
     return runs, met, res
 
