@@ -81,6 +81,13 @@ def main():
         compare(sp, cart[ds], "LicketySPLIT − CART")
         compare(lldt[ds], cart[ds], "LLDT − CART (같은 데이터셋)")
         print(f"\n평균 Macro-F1: LicketySPLIT {sp.mean():.4f}, LLDT {lldt[ds].mean():.4f}, CART {cart[ds].mean():.4f}")
+        sp_bin = read(r, "exp_split_bin_ind", "macro_f1_by_dataset.csv")
+        if sp_exp == "exp_split_ind" and sp_bin is not None:
+            multi = [d for d in ds if d not in set(sp_bin["dataset"])]
+            print(f"\n### 다중 클래스 {len(multi)}종만\n" + HEAD)
+            compare(lldt[multi], sp[multi], "LLDT − LicketySPLIT")
+            compare(sp[multi], cart[multi], "LicketySPLIT − CART")
+            compare(lldt[multi], cart[multi], "LLDT − CART")
         res_s = read(r, sp_exp, "summary_resources.csv")
         res_a = read(r, "exp_all_search_ind_a", "summary_resources.csv")
         res_c = read(r, "exp_all_search_ind_c", "summary_resources.csv")
@@ -92,7 +99,12 @@ def main():
             print(f"잎 수, CART 대비 데이터셋별 중앙값: LLDT {np.median(ll / lc):.2f}배, LicketySPLIT {np.median(ls / lc):.2f}배")
             print(f"평균 깊이: CART {depth(res_a, 'cart').mean():.2f}, LLDT {depth(res_c, 'lldt').mean():.2f}, "
                   f"LicketySPLIT {depth(res_s, 'licketysplit').mean():.2f}")
-            print("학습 시간은 구현 언어(C++ 대 Python)가 달라 비교하지 않음")
+            t = lambda df, m: pick(df, m, "fit_wall_s")
+            ratio = t(res_s, "licketysplit") / t(res_c, "lldt")
+            line = f"학습 시간, LLDT 대비 데이터셋별 중앙값: LicketySPLIT {ratio.median():.1f}배"
+            if sp_exp == "exp_split_ind" and sp_bin is not None:
+                line += f" (이진 {ratio[~ratio.index.isin(multi)].median():.1f}배, 다중 클래스 {ratio[multi].median():.1f}배)"
+            print(line + ". 핵심 탐색은 C++, LLDT는 Python 구현이라 참고용")
       else:
         print(f"\n({sp_exp} 결과 없음)")
 

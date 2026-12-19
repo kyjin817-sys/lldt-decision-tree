@@ -1,0 +1,69 @@
+# 추가 분석: 최신 Look-ahead 트리 LicketySPLIT(SPLIT 계열, Babbar et al. 2025)와 직접 비교. 독립 26종.
+# 실행에 licketysplit 패키지 필요(pip install .[split]). 탐색 예산은 다른 모델과 같은 9개 조합(깊이 {3,5,8} × 잎 벌점 {0.001, 0.005, 0.01}).
+# 연속 변수 이진화(GBDT 임계값 추정)는 학습 데이터에서만 함. 비교 대상은 기존 LLDT·CART 결과. 탐색적.
+experiment:
+  name: exp_split_ind
+  db: results/exp_split_ind.sqlite
+datasets:
+- oml_11
+- oml_14
+- oml_28
+- oml_32
+- oml_37
+- oml_44
+- oml_54
+- oml_182
+- oml_458
+- oml_1049
+- oml_1050
+- oml_1053
+- oml_1063
+- oml_1067
+- oml_1068
+- oml_1462
+- oml_1464
+- oml_1475
+- oml_1487
+- oml_1489
+- oml_1497
+- oml_4538
+- oml_40499
+- oml_40983
+- oml_40984
+- oml_40994
+models:
+- name: licketysplit
+  class: aspt.split_tree:LicketySPLITTree
+  params:
+    max_depth: 5
+    lambda_leaf: 0.01
+  param_grid:
+    max_depth:
+    - 3
+    - 5
+    - 8
+    lambda_leaf:
+    - 0.001
+    - 0.005
+    - 0.01
+validation:
+  strategy: group_auto
+  folds: 5
+  seeds:
+  - 42
+  - 123
+  - 2026
+  inner_val_size: 0.2
+  selection_metric: macro_f1
+preprocessing:
+  impute: median
+  max_missing_rate: 0.5
+  drop_constant: true
+  add_indicator: false
+imbalance:
+- null
+robustness: []
+monitoring:
+  peak_memory: false
+  node_logs: false
+  train_metrics: true

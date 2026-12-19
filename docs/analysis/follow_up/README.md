@@ -14,7 +14,7 @@
 | 성능 향상은 어디서 오는가 | 자식 노드의 이득을 함께 보는 것. 제한 없는 Look-ahead만으로 +0.84%p |
 | 탐색 범위 제한은 무엇을 하는가 | 성능은 유지(차이 0.1%p 이내), 학습 시간은 9.4배 → 1.0배 |
 | 전체 Look-ahead와 같다고 볼 수 있는가 | ±1%p 범위에서 동등(TOST p = 0.001) |
-| 최신 방법(LicketySPLIT)과 비교하면 | Macro-F1은 같은 수준, 트리 크기는 LicketySPLIT이 더 작음(잎 0.42배 대 1.10배) |
+| 최신 방법(LicketySPLIT)과 비교하면 | 26종에서 유의한 차이 없음(LLDT −0.37%p, p = 0.303). 차이는 주로 다중 클래스에서 나옴. LicketySPLIT은 잎이 더 적고(0.52배 대 1.15배) 학습 시간은 LLDT의 8.7배 |
 | 지니 외 지표에서도 효과가 있는가 | 엔트로피에서 같은 방향이나 작고 유의하지 않음(+0.53%p, p = 0.071) |
 | 어떤 데이터에서 효과가 큰가 | 다중 클래스, 변수가 많은 데이터. 클래스를 합치거나 변수를 줄이면 효과가 절반 이하로 줄어듦 |
 | 새 데이터에서도 재현되는가 | 이진·균형 벤치마크 16종에서는 CART와 차이 없음(+0.01%p, 단측 p = 0.550) |
@@ -53,20 +53,26 @@
 
 SPLIT(Babbar 외, ICML 2025)의 저자 패키지 `licketysplit`을 같은 절차로 평가함. 구현은 `src/aspt/split_tree.py`.
 
-- 비교 범위: 독립 26종 중 이진 분류 14종.
-  - 다중 클래스는 이진화 단계(GBDT 기반 기준값 추정)가 클래스 수만큼 커져, 학습 1회에 수 분 이상 걸림. SPLIT 원논문도 이진 분류만 실험함.
+- 비교 범위: 독립 26종 전체(exp_split_ind). 이진 14종만 먼저 돌린 결과(exp_split_bin_ind)는 26종 결과의 이진 부분과 같음.
 - 탐색 조합: 최대 깊이 {3, 5, 8} × 잎 수 벌점 λ {0.001, 0.005, 0.01}.
-- 학습 시간은 구현 언어(C++ 대 Python)가 달라 비교하지 않음.
+- 다중 클래스에서는 이진화 단계(GBDT 기반 기준값 추정)가 클래스 수만큼 커져 학습이 오래 걸림(최대 데이터셋 oml_4538에서 학습 1회 평균 410초).
 
-| 이진 14종 | Macro-F1 평균 | CART 대비 | 잎 수 (CART 대비 중앙값) | 평균 깊이 |
-|---|---|---|---|---|
-| CART | 0.7148 | 기준 | 1배 | 6.51 |
-| LLDT | 0.7210 | +0.62%p (p = 0.035) | 1.10배 | 6.32 |
-| LicketySPLIT | 0.7214 | +0.66%p (p = 0.173) | 0.42배 | 5.42 |
+| 모델 | Macro-F1 평균 | CART 대비 (26종) | 이진 14종 | 다중 클래스 12종 | 잎 수 (CART 대비 중앙값) | 평균 깊이 | 학습 시간 (LLDT 대비 중앙값) |
+|---|---|---|---|---|---|---|---|
+| CART | 0.7328 | 기준 | 기준 | 기준 | 1배 | 7.03 | — |
+| LLDT | 0.7415 | +0.87%p (19-7, p = 0.001) | +0.62%p | +1.17%p | 1.15배 | 6.86 | 1배 |
+| LicketySPLIT | 0.7452 | +1.24%p (21-5, p = 0.009) | +0.66%p | +1.92%p | 0.52배 | 6.24 | 8.7배 |
 
-- LLDT − LicketySPLIT: −0.04%p, CI [−1.10, +0.96], 7-7, p = 1.000. 성능은 같은 수준임.
-- LicketySPLIT은 잎 수 벌점을 목적식에 넣어 트리가 훨씬 작음. LLDT는 분할 선택만 바꾸므로 트리 크기는 CART와 비슷함.
-- 두 방법은 목적이 다름: LicketySPLIT은 작고 정확한 트리, LLDT는 CART와 같은 틀에서 분할 선택 개선.
+| LLDT − LicketySPLIT | 데이터셋 | 평균 | 95% CI | 승-패 | p (보정 전) |
+|---|---|---|---|---|---|
+| 26종 | 26 | −0.37%p | [−1.07, +0.35] | 11-15 | 0.303 |
+| 이진 | 14 | −0.04%p | [−1.10, +0.96] | 7-7 | 1.000 |
+| 다중 클래스 | 12 | −0.75%p | [−1.65, +0.12] | 4-8 | 0.176 |
+
+- 성능: LLDT와 유의한 차이는 없음. 평균은 LicketySPLIT이 0.37%p 높고, 차이는 주로 다중 클래스에서 나옴.
+- 트리 크기: LicketySPLIT은 잎 수 벌점을 목적식에 넣어 잎이 CART의 절반 수준임. LLDT는 분할 선택만 바꾸므로 CART와 비슷함.
+- 학습 시간: LicketySPLIT이 LLDT의 중앙값 8.7배(이진 5.3배, 다중 클래스 103배). 핵심 탐색이 C++, LLDT는 Python이라 참고용이지만, 더 빠른 언어로도 더 오래 걸린 것이므로 방향은 분명함.
+- 정리: LicketySPLIT은 더 작고 평균적으로 조금 더 정확한 트리를 주지만 비용이 큼. LLDT는 CART와 같은 틀에서 적은 추가 비용으로 비슷한 수준의 개선을 얻음.
 
 ## 4. 분할 기준: 엔트로피
 
@@ -126,6 +132,7 @@ Grinsztajn 외(NeurIPS 2022)의 수치형 분류 벤치마크(OpenML suite 337) 
 | exp_full_la_ind_a∼h | 전체 Look-ahead | `configs/exp_full_la_ind_*.yaml` |
 | exp_ablation_limits_ind | 부모·자식 제한 Ablation | `configs/exp_ablation_limits_ind.yaml` |
 | exp_split_bin_ind | LicketySPLIT 이진 14종 | `configs/exp_split_bin_ind.yaml` |
+| exp_split_ind | LicketySPLIT 26종 | `configs/exp_split_ind.yaml` |
 | exp_entropy_ind | 엔트로피 CART, LLDT | `configs/exp_entropy_ind.yaml` |
 | exp_cls_feat_ind | 클래스 합침, 변수 축소 변형 | `configs/exp_cls_feat_ind.yaml` |
 | exp_tabbench_val | 새 독립 검증 16종 | `configs/exp_tabbench_val.yaml` |
