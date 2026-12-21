@@ -112,5 +112,4 @@ python3 -m pytest -q                            # 단위 테스트
 
 ## 참고
 
-- 원 연구 저장소: [jmk0925/lldt-decision-tree](https://github.com/jmk0925/lldt-decision-tree)
 - 비교 대상 SPS: J. Choi, Y. Lee, E. Yun, and G. Lee, "Sparse probabilistic splits for tree ensembles: A tunable regularizer for stable generalization on tabular data," *IEEE Access*, vol. 14, pp. 7430–7442, 2026.
