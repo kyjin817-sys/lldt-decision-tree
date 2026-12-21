@@ -1,6 +1,6 @@
 """두 실험 DB를 하나로 합친다. 일부 데이터셋만 다시 돌렸을 때, 그 데이터셋 결과를 재실행본으로 바꿔 끼운다.
 
-    python scripts/merge_results.py results/exp1.sqlite results/exp1_all.sqlite results/exp1_all_secom.sqlite --replace secom
+    python scripts/merge_results.py results/merged.sqlite results/base.sqlite results/rerun.sqlite --replace secom
 
 - 출력 DB = base 전체 − (--replace 데이터셋의 실행) + override 의 해당 데이터셋 실행
 - run_id·experiment_id 는 겹치지 않게 다시 매긴다. 실험 기록(experiments)은 두 개 모두 남는다.

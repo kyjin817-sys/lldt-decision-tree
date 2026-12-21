@@ -396,7 +396,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", required=True, help="CART와 기본 모델을 읽을 DB")
     ap.add_argument("--extra", nargs="*", default=[],
-                    help="추가 모델: 'DB경로:모델1,모델2' 형식 (예: results/exp_v2_final.sqlite:adaptive_v2,aspt_v2)")
+                    help="추가 모델: 'DB경로:모델1,모델2' 형식 (예: results/exp_highp.sqlite:spt_p05,spt_p07)")
     ap.add_argument("--models", default=",".join(MODELS), help="--db 에서 읽을 모델 (cart 포함)")
     ap.add_argument("--config", default=str(ROOT / "configs/exp_final.yaml"))
     ap.add_argument("--out", default=str(ROOT / "docs/analysis/tree_compare"))

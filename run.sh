@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 공통 실험 실행 스크립트 (macOS / Linux)
-#   ./run.sh configs/stage1.yaml            실험 실행 + 리포트
-#   ./run.sh configs/stage1.yaml --resume   중단된 실험 이어서 실행
+#   ./run.sh configs/smoke.yaml             실험 실행 + 리포트
+#   ./run.sh configs/smoke.yaml --resume    중단된 실험 이어서 실행
 # 로그: results/logs/<config>_<시각>.log
 set -euo pipefail
 cd "$(dirname "$0")"

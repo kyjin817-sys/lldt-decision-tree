@@ -398,7 +398,7 @@ def make_synthetic(kind: str, n: int = 2000, noise: float = 0.0, n_noise_feature
 
 def make_synthetic_xor(pos_ratio: float, n_noise_features: int, n: int = 2000, flip: float = 0.1,
                        seed: int = 0, name: str = "syn_xor") -> Dataset:
-    """합성 데이터 실험(exp_synthetic) 생성기. 조건마다 XOR 구조는 같고 불균형과 무관 변수만 바꾼다.
+    """합성 데이터 생성기. 조건마다 XOR 구조는 같고 불균형과 무관 변수만 바꾼다.
 
     - 정답 구조: x0, x1 ~ U(-1, 1), y = (x0 > 0) XOR (x1 > 0). 단일 변수의 이득이 0에 가까운 구조.
     - 불균형: 정답 레이블 기준으로 양성 비율이 정확히 pos_ratio가 되도록 큰 표본에서 추출.
