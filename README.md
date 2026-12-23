@@ -6,10 +6,15 @@ CART는 각 노드에서 지금 불순도를 가장 많이 줄이는 분할을 �
 
 **LLDT**(Limited Look-ahead Decision Tree)는 Look-ahead의 계산 비용을 줄이면서 분할 선택을 개선하는 것을 목표로 한다. 각 노드에서 이득 상위 3개 후보만 골라, 그 분할로 나눈 두 자식에서 한 번 더 얻을 수 있는 최고 이득까지 더한 점수로 분할을 고른다.
 
-> 연구: 정고운, 김유진, 한지빈 (가천대학교 스마트팩토리전공)
+> 연구: 김유진, 정고운, 한지빈 (가천대학교 스마트팩토리전공)
 > &nbsp;·&nbsp; 📄 [논문](docs/paper/final.md)
 > &nbsp;·&nbsp; 📑 [보충자료](docs/paper/supplement.md)
 > &nbsp;·&nbsp; 🖥️ [발표 자료 (PDF)](slides/LLDT_presentation.pdf)
+
+**내 역할**
+- 서버 공통 환경 실험 설계·실행 (17개 모델 × 26개 데이터셋 비교, 통계 검정)
+- 논문 작성 (최종본)
+- 최종 발표 (단독 발표)
 
 <p align="center">
   <img src="docs/figures/cart_vs_lldt_tree.png" width="100%" alt="같은 데이터에서 학습한 CART와 LLDT 트리">
